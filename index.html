@@ -40,11 +40,12 @@ const CONFIG = {
     { data: "2027-04-19", semestre: "2027.1", convidado: "", tema: "" },
     { data: "2027-05-31", semestre: "2027.1", convidado: "", tema: "" },
     { data: "2027-06-28", semestre: "2027.1", convidado: "", tema: "" },
-    { data: "2027-08-30", semestre: "2027.2", convidado: "", tema: "" },
-    { data: "2027-09-27", semestre: "2027.2", convidado: "", tema: "" },
-    { data: "2027-10-25", semestre: "2027.2", convidado: "", tema: "" },
-    { data: "2027-11-22", semestre: "2027.2", convidado: "", tema: "" },
-    { data: "2027-12-20", semestre: "2027.2", convidado: "", tema: "" }
+    // 2027.2: para publicar, remova as duas barras (//) do início de cada linha abaixo.
+    // { data: "2027-08-30", semestre: "2027.2", convidado: "", tema: "" },
+    // { data: "2027-09-27", semestre: "2027.2", convidado: "", tema: "" },
+    // { data: "2027-10-25", semestre: "2027.2", convidado: "", tema: "" },
+    // { data: "2027-11-22", semestre: "2027.2", convidado: "", tema: "" },
+    // { data: "2027-12-20", semestre: "2027.2", convidado: "", tema: "" },
   ],
   horario: "19h30",
 
@@ -190,7 +191,7 @@ section{padding:88px 0}
 .status{display:inline-block;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;margin-left:6px;letter-spacing:.04em;text-transform:none}
 @media (max-width:800px){.destaque{grid-template-columns:1fr}.destaque .info{padding:28px}}
 
-.semestres{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
+.semestres{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;margin-top:40px}
 .semestre h3{display:flex;align-items:baseline;gap:10px;font-size:20px;color:var(--verde-escuro);margin-bottom:14px}
 .semestre h3 span{font-size:14px;font-weight:500;color:var(--texto-suave)}
 .lista{display:flex;flex-direction:column;gap:10px}
