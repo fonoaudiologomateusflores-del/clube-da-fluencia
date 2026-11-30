@@ -162,11 +162,19 @@ section{padding:88px 0}
 .objetivos li{list-style:none;display:flex;gap:18px;align-items:flex-start;background:var(--cinza);border-radius:var(--raio);padding:22px 24px}
 .objetivos .num{font-size:30px;font-weight:700;color:#C8CCC9;line-height:1}
 .objetivos p{font-size:15.5px}
-.publico{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.publico{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:16px}
+.perfis{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.perfil{border-radius:var(--raio);padding:26px 28px;background:var(--verde-claro);border-top:5px solid var(--verde)}
+.perfil.estudante{background:var(--laranja-claro);border-top-color:var(--laranja)}
+.perfil small{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--verde)}
+.perfil.estudante small{color:#B8520F}
+.perfil h4{font-size:20px;margin:4px 0 6px;color:var(--texto)}
+.perfil p{color:var(--texto-suave)}
+.perfil strong{color:var(--texto)}
 .publico div{border:1px solid var(--borda);border-radius:var(--raio);padding:22px 24px}
 .publico small{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--laranja)}
 .publico p{margin-top:4px;font-weight:500}
-@media (max-width:800px){.dupla,.objetivos,.publico{grid-template-columns:1fr}}
+@media (max-width:800px){.dupla,.objetivos,.publico,.perfis{grid-template-columns:1fr}}
 
 /* Encontros */
 .destaque{display:grid;grid-template-columns:1.3fr .7fr;background:var(--verde-escuro);color:#fff;border-radius:20px;overflow:hidden;box-shadow:var(--sombra)}
@@ -335,8 +343,20 @@ footer .marca-rod b{color:#fff;font-size:18px}
         <li><span class="num">04</span><p>Divulgar cursos e eventos de qualidade aos participantes</p></li>
       </ul>
 
+      <h3 class="subtitulo">Quem pode participar</h3>
+      <div class="perfis">
+        <div class="perfil">
+          <small>Profissionais</small>
+          <h4>Fonoaudiólogos</h4>
+          <p>Na inscrição, informe o número do seu <strong>CRFa</strong>.</p>
+        </div>
+        <div class="perfil estudante">
+          <small>Graduação</small>
+          <h4>Estudantes de Fonoaudiologia</h4>
+          <p>Não é preciso CRFa: informe a <strong>instituição de ensino</strong> e o <strong>semestre</strong> que está cursando.</p>
+        </div>
+      </div>
       <div class="publico">
-        <div><small>Quem participa</small><p>Fonoaudiólogos e estudantes de Fonoaudiologia</p></div>
         <div><small>Vagas</small><p>Limitadas, com inscrição prévia</p></div>
         <div><small>Plataforma</small><p>Encontros ao vivo pelo Google Meet</p></div>
       </div>
@@ -370,7 +390,7 @@ footer .marca-rod b{color:#fff;font-size:18px}
       <p class="nota">Em cada encontro, um fonoaudiólogo convidado, com domínio sobre o tema, conduz a discussão com os participantes.</p>
 
       <div class="passos">
-        <div class="passo"><h4>Inscrição</h4><p>Preencha o formulário de inscrição com seus dados completos.</p></div>
+        <div class="passo"><h4>Inscrição</h4><p>Preencha o formulário com seus dados. Fonoaudiólogos informam o CRFa; estudantes, a instituição e o semestre.</p></div>
         <div class="passo"><h4>Pagamento</h4><p>Faça o pagamento via PIX até a data estipulada.</p></div>
         <div class="passo importante"><h4>Envio do comprovante</h4><p>Envie o comprovante obrigatoriamente para <a class="js-email" href="#"></a>.</p></div>
         <div class="passo"><h4>Confirmação</h4><p>Você recebe por e-mail o link do encontro, o material de leitura e a ficha de leitura.</p></div>
