@@ -18,9 +18,6 @@ const CONFIG = {
   formulario: "https://docs.google.com/forms/d/e/1FAIpQLSfTNYE4IJy7ILdEfZXzv3bDEhzyWJ8SEC-t37RXRtlyxtubIg/viewform",
 
   email: "clubedafluenciaibf@gmail.com",
-
-  // Dados para pagamento via PIX
-  pix: { chave: "08.225.264/0001-55", tipo: "CNPJ", banco: "Bradesco", titular: "Instituto Brasileiro de Fluência" },
   instagram: "https://www.instagram.com/institutobrasileirofluencia/",
   instagramUsuario: "@institutobrasileirofluencia",
 
@@ -241,14 +238,6 @@ section{padding:88px 0}
 .preco small{font-size:14px;font-weight:600;color:var(--texto-suave);text-transform:uppercase;letter-spacing:.1em}
 .preco strong{display:block;font-size:38px;font-weight:700;color:var(--verde-escuro);margin:6px 0 2px}
 .preco span{font-size:14px;color:var(--texto-suave)}
-.pix{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;border:2px dashed var(--verde);border-radius:var(--raio);padding:22px 26px;background:#fff}
-.pix small{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--verde)}
-.pix-chave{font-size:22px;margin-top:2px;color:var(--texto)}
-.pix-chave span{font-size:14px;font-weight:600;color:var(--texto-suave);margin-right:4px}
-.pix-chave b{font-weight:700;letter-spacing:.02em}
-.pix-info{font-size:14px;color:var(--texto-suave)}
-.btn-verde{background:var(--verde);color:#fff}
-.btn-verde:hover{background:var(--verde-escuro)}
 .aviso-pag{margin-top:16px;background:var(--laranja-claro);border-radius:var(--raio);padding:20px 24px;font-size:15.5px;color:#7A3A0C}
 .aviso-pag strong{color:#B8520F}
 .aviso-pag a{color:#B8520F;font-weight:600}
@@ -404,7 +393,7 @@ footer .marca-rod b{color:#fff;font-size:18px}
 
       <div class="passos">
         <div class="passo"><h4>Inscrição</h4><p>Preencha o formulário com seus dados. Fonoaudiólogos informam o CRFa; estudantes, a instituição e o semestre.</p></div>
-        <div class="passo"><h4>Pagamento</h4><p>Faça o pagamento via PIX até a data estipulada. Chave CNPJ: <b class="js-pix-chave"></b>.</p></div>
+        <div class="passo"><h4>Pagamento</h4><p>Ao concluir a inscrição, você recebe a chave PIX. Faça o pagamento até a data estipulada.</p></div>
         <div class="passo importante"><h4>Envio do comprovante</h4><p>Envie o comprovante obrigatoriamente para <a class="js-email" href="#"></a>.</p></div>
         <div class="passo"><h4>Confirmação</h4><p>Você recebe por e-mail o link do encontro, o material de leitura e a ficha de leitura.</p></div>
       </div>
@@ -412,14 +401,6 @@ footer .marca-rod b{color:#fff;font-size:18px}
       <h3 class="subtitulo">Valores</h3>
       <p class="nota" style="margin-top:0;margin-bottom:16px">O Encontro Inaugural é gratuito. Os valores abaixo valem para os encontros a partir de fevereiro de 2027.</p>
       <div class="precos" id="precos"></div>
-      <div class="pix" id="pix">
-        <div>
-          <small>Pagamento via PIX</small>
-          <p class="pix-chave"><span class="js-pix-tipo"></span> <b class="js-pix-chave"></b></p>
-          <p class="pix-info"><span class="js-pix-titular"></span> · Banco <span class="js-pix-banco"></span></p>
-        </div>
-        <button type="button" class="btn btn-verde" id="copiar-pix">Copiar chave PIX</button>
-      </div>
       <p class="aviso-pag"><strong>Importante:</strong> o valor varia conforme o número de encontros pagos. Após o pagamento, o comprovante deve ser enviado <strong>obrigatoriamente</strong> para o e-mail <a class="js-email" href="#"></a>. A inscrição só é confirmada após o recebimento do comprovante.</p>
     </div>
   </section>
@@ -480,22 +461,6 @@ footer .marca-rod b{color:#fff;font-size:18px}
   document.querySelectorAll(".js-email").forEach(a => { a.href = "mailto:" + C.email; a.textContent = C.email; });
   document.querySelectorAll(".js-insta").forEach(a => { a.href = C.instagram; a.textContent = C.instagramUsuario; });
   document.getElementById("ano").textContent = new Date().getFullYear();
-
-  // PIX
-  const setTxt = (sel, v) => document.querySelectorAll(sel).forEach(e => e.textContent = v);
-  if (C.pix && C.pix.chave) {
-    setTxt(".js-pix-chave", C.pix.chave); setTxt(".js-pix-tipo", C.pix.tipo);
-    setTxt(".js-pix-banco", C.pix.banco); setTxt(".js-pix-titular", C.pix.titular);
-    const bp = document.getElementById("copiar-pix");
-    bp.addEventListener("click", () => {
-      const v = C.pix.chave.replace(/\D/g, "");
-      const ok = () => { bp.textContent = "Chave copiada!"; setTimeout(() => bp.textContent = "Copiar chave PIX", 2000); };
-      if (navigator.clipboard) navigator.clipboard.writeText(v).then(ok, () => prompt("Copie a chave PIX:", v));
-      else prompt("Copie a chave PIX:", v);
-    });
-  } else {
-    document.getElementById("pix").hidden = true;
-  }
 
   // Formulário
   const btn = document.getElementById("btn-inscricao");
