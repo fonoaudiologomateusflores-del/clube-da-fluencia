@@ -508,8 +508,7 @@ footer .marca-rod b{color:#fff;font-size:18px}
       '<strong>' + esc(dest.convidado) + '</strong><span>' + esc(dest.registro || "") + '</span>' +
     '</div></article>';
 
-  const grupos = {};
-  demais.forEach(e => (grupos[e.semestre] = grupos[e.semestre] || []).push(e));
+  const grupos = { "Próximos encontros": demais };
   document.getElementById("semestres").innerHTML = Object.keys(grupos).map(s => {
     const itens = grupos[s].map(e => {
       const d = parse(e.data);
@@ -520,7 +519,7 @@ footer .marca-rod b{color:#fff;font-size:18px}
       return '<div class="item ' + cls + '"><div class="dia"><b>' + String(d.getDate()).padStart(2,"0") + '</b><small>' + MESES[d.getMonth()] + '</small></div>' +
         '<div class="det"><strong>' + titulo + selo + '</strong><span>Segunda · ' + esc(C.horario) + ' · ' + quem + '</span></div></div>';
     }).join("");
-    return '<div class="semestre"><h3>' + esc(s) + ' <span>' + grupos[s].length + ' encontros</span></h3><div class="lista">' + itens + '</div></div>';
+    return '<div class="semestre"><h3>' + esc(s) + '</h3><div class="lista">' + itens + '</div></div>';
   }).join("");
 
   // Valores
