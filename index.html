@@ -187,7 +187,7 @@ section{padding:88px 0}
 .destaque .gratis{display:inline-block;background:var(--laranja);color:#fff;font-weight:600;font-size:14px;padding:6px 14px;border-radius:999px;margin-bottom:14px}
 .destaque .lado{background:#fff;color:var(--texto);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 24px;gap:12px}
 .destaque .lado small{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--laranja)}
-.destaque .lado img{width:150px;height:150px;object-fit:cover;object-position:center 30%;border-radius:50%;border:5px solid var(--verde-claro)}
+.destaque .lado .foto-destaque{display:grid;place-items:center;width:150px;height:150px;object-fit:cover;object-position:center 30%;border-radius:50%;border:5px solid var(--verde-claro)}
 .destaque .lado strong{font-size:17px;line-height:1.3}
 .destaque .lado span{font-size:14px;color:var(--texto-suave)}
 .status{display:inline-block;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;margin-left:6px;letter-spacing:.04em;text-transform:none}
@@ -212,6 +212,16 @@ section{padding:88px 0}
 .item.passado{opacity:.55}
 .selo{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--laranja-claro);color:#B8520F;margin-left:6px;vertical-align:2px;font-style:normal}
 @media (max-width:800px){.semestres{grid-template-columns:1fr}}
+.sem-foto{background:var(--verde-claro);color:var(--verde-escuro);font-weight:700;font-size:40px}
+.anteriores{margin-top:56px}
+.anteriores h3{font-size:20px;color:var(--verde-escuro);margin-bottom:14px}
+.grade-ant{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.ant{display:flex;gap:18px;align-items:center;background:#fff;border:1px solid var(--borda);border-radius:var(--raio);padding:20px}
+.ant .foto-ant{flex:none;display:grid;place-items:center;width:80px;height:80px;border-radius:50%;object-fit:cover;object-position:center 25%;border:3px solid var(--verde-claro);font-size:24px}
+.ant-data{font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--laranja)}
+.ant h4{font-size:16px;line-height:1.35;margin:4px 0}
+.ant-quem{font-size:14px;color:var(--texto-suave)}
+@media (max-width:480px){.grade-ant{grid-template-columns:1fr}.ant .foto-ant{width:64px;height:64px}}
 
 /* Informativos */
 .como{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -379,6 +389,7 @@ footer .marca-rod b{color:#fff;font-size:18px}
       </div>
       <div id="destaque"></div>
       <div class="semestres" id="semestres"></div>
+      <div class="anteriores" id="anteriores"></div>
     </div>
   </section>
 
@@ -496,36 +507,68 @@ footer .marca-rod b{color:#fff;font-size:18px}
   }
 
   // Encontros
-  const proximo = C.encontros.find(e => parse(e.data) >= agora);
-  const [dest, ...demais] = C.encontros;
-  const dd = parse(dest.data);
-  const destStatus = dd < agora ? "Realizado" : (dest === proximo ? "Próximo encontro" : "");
-  document.getElementById("destaque").innerHTML =
-    '<article class="destaque"><div class="info">' +
-      '<span class="rotulo">' + esc(dest.rotulo || "Encontro") + (destStatus ? '<span class="status">' + destStatus + '</span>' : '') + '</span>' +
-      '<h3>' + esc(dest.tema) + '</h3>' +
-      (dest.gratuito ? '<p class="gratis">Participação gratuita</p>' : '') +
-      '<p class="quando">Segunda-feira, ' + dd.getDate() + ' de ' + MESES_LONGOS[dd.getMonth()] + ' de ' + dd.getFullYear() + ' · ' + esc(C.horario) + ' · Google Meet</p>' +
-    '</div><div class="lado">' +
-      '<small>Convidada</small>' +
-      (dest.foto ? '<img src="' + dest.foto + '" alt="Foto de ' + esc(dest.convidado) + '">' : '') +
-      '<strong>' + esc(dest.convidado) + '</strong><span>' + esc(dest.registro || "") + '</span>' +
-    '</div></article>';
+  const ordenados = [...C.encontros].sort((a, b) => a.data.localeCompare(b.data));
+  const futuros = ordenados.filter(e => parse(e.data) >= agora);
+  const passados = ordenados.filter(e => parse(e.data) < agora).reverse();
+  const dataLonga = d => d.getDate() + ' de ' + MESES_LONGOS[d.getMonth()] + ' de ' + d.getFullYear();
+  const rotuloConvidado = n => /^dra\.?\s/i.test(n || "") ? "Convidada" : (/^dr\.?\s/i.test(n || "") ? "Convidado" : "Convidado(a)");
+  const iniciais = n => (n || "?").replace(/^(dra?|me|ma|prof[a]?)\.?\s+/i, "").split(/\s+/).filter(Boolean).slice(0, 2).map(p => p[0]).join("").toUpperCase();
+  const avatar = (e, cls) => e.foto
+    ? '<img class="' + cls + '" src="' + e.foto + '" alt="Foto de ' + esc(e.convidado) + '">'
+    : '<span class="' + cls + ' sem-foto">' + esc(e.convidado ? iniciais(e.convidado) : "?") + '</span>';
 
-  const grupos = { "Próximos encontros": demais };
-  document.getElementById("semestres").innerHTML = Object.keys(grupos).map(s => {
-    const itens = grupos[s].map(e => {
+  // Banner: próximo encontro
+  const dest = futuros[0];
+  const elDest = document.getElementById("destaque");
+  if (dest) {
+    const dd = parse(dest.data);
+    elDest.innerHTML =
+      '<article class="destaque"><div class="info">' +
+        '<span class="rotulo">Próximo encontro' + (dest.rotulo ? '<span class="status">' + esc(dest.rotulo) + '</span>' : '') + '</span>' +
+        '<h3>' + (dest.tema ? esc(dest.tema) : 'Tema em breve') + '</h3>' +
+        (dest.gratuito ? '<p class="gratis">Participação gratuita</p>' : '') +
+        '<p class="quando">Segunda-feira, ' + dataLonga(dd) + ' · ' + esc(C.horario) + ' · Google Meet</p>' +
+      '</div><div class="lado">' +
+        '<small>' + rotuloConvidado(dest.convidado) + '</small>' +
+        avatar(dest, "foto-destaque") +
+        '<strong>' + (dest.convidado ? esc(dest.convidado) : 'A confirmar') + '</strong>' +
+        (dest.registro ? '<span>' + esc(dest.registro) + '</span>' : '') +
+      '</div></article>';
+  } else {
+    elDest.hidden = true;
+  }
+
+  // Lista: demais encontros futuros
+  const demais = futuros.slice(1);
+  const elLista = document.getElementById("semestres");
+  if (demais.length) {
+    const itens = demais.map(e => {
       const d = parse(e.data);
-      const cls = d < agora ? "passado" : (e === proximo ? "proximo" : "");
-      const selo = e === proximo ? '<em class="selo">Próximo</em>' : (d < agora ? '<em class="selo">Realizado</em>' : '');
       const titulo = e.tema ? esc(e.tema) : '<span class="pend">Tema em breve</span>';
       const quem = e.convidado ? esc(e.convidado) + (e.registro ? " · " + esc(e.registro) : "") : "Convidado(a) a confirmar";
       const foto = e.foto ? '<img class="avatar" src="' + e.foto + '" alt="Foto de ' + esc(e.convidado) + '">' : '';
-      return '<div class="item ' + cls + (e.foto ? ' com-foto' : '') + '"><div class="dia"><b>' + String(d.getDate()).padStart(2,"0") + '</b><small>' + MESES[d.getMonth()] + '</small></div>' + foto +
-        '<div class="det"><strong>' + titulo + selo + '</strong><span>Segunda · ' + esc(C.horario) + ' · ' + quem + '</span></div></div>';
+      return '<div class="item' + (e.foto ? ' com-foto' : '') + '"><div class="dia"><b>' + String(d.getDate()).padStart(2,"0") + '</b><small>' + MESES[d.getMonth()] + '</small></div>' + foto +
+        '<div class="det"><strong>' + titulo + '</strong><span>Segunda · ' + esc(C.horario) + ' · ' + quem + '</span></div></div>';
     }).join("");
-    return '<div class="semestre"><h3>' + esc(s) + '</h3><div class="lista">' + itens + '</div></div>';
-  }).join("");
+    elLista.innerHTML = '<div class="semestre"><h3>Próximos encontros</h3><div class="lista">' + itens + '</div></div>';
+  } else {
+    elLista.hidden = true;
+  }
+
+  // Encontros anteriores
+  const elAnt = document.getElementById("anteriores");
+  if (passados.length) {
+    elAnt.innerHTML = '<h3>Encontros anteriores</h3><div class="grade-ant">' + passados.map(e => {
+      const d = parse(e.data);
+      return '<article class="ant">' + avatar(e, "foto-ant") + '<div>' +
+        '<p class="ant-data">' + dataLonga(d) + (e.rotulo ? ' · ' + esc(e.rotulo) : '') + '</p>' +
+        '<h4>' + (e.tema ? esc(e.tema) : 'Encontro do Clube da Fluência') + '</h4>' +
+        '<p class="ant-quem">' + (e.convidado ? esc(e.convidado) : '') + (e.registro ? ' · ' + esc(e.registro) : '') + '</p>' +
+      '</div></article>';
+    }).join("") + '</div>';
+  } else {
+    elAnt.hidden = true;
+  }
 
   // Valores
   document.getElementById("precos").innerHTML = C.valores.map(v =>
